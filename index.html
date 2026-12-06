@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>نوترون (Neutron) — دستیار خودآموز هوشمند فارسی</title>
+	<meta name="description" content="همه ابزارهای کاربردی از دل مشکلات واقعی بیرون میان. نوترون یک سیستم خودآموز هوشمند برای فتح جزوه‌ها و امتحانات دانشگاهی است." />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet" />
+	<style>
+		:root {
+			--bg: #f4f4f0;
+			--surface: #ffffff;
+			--ink: #000000;
+			--pink: #ff90e8;
+			--yellow: #ffc900;
+			--mint: #23a094;
+			--blue: #90a8ed;
+			--border: 2px solid #000000;
+			--shadow: 4px 4px 0px #000000;
+			--shadow-sm: 2px 2px 0px #000000;
+			--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+		}
+
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+		}
+
+		html {
+			scroll-behavior: smooth;
+			background: var(--bg);
+			color: var(--ink);
+			font-family: "Vazirmatn", system-ui, -apple-system, sans-serif;
+			-webkit-font-smoothing: antialiased;
+		}
+
+		body {
+			background: var(--bg);
+			min-height: 100dvh;
+			line-height: 1.65;
+		}
+
+		a {
+			color: inherit;
+			text-decoration: none;
+		}
+
+		.latin {
+			font-family: "Space Grotesk", "Vazirmatn", sans-serif;
+		}
+
+		/* Mobile-first shell: crisp app-like width on mobile, clean grid on desktop */
+		.shell {
+			width: 100%;
+			max-width: 960px;
+			margin: 0 auto;
+			border-inline: var(--border);
+			background: var(--bg);
+		}
+
+		@media (max-width: 960px) {
+			.shell {
+				border-inline: none;
+			}
+		}
+
+		/* Top Navigation */
+		.topbar {
+			position: sticky;
+			top: 0;
+			z-index: 30;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+			padding: 12px 16px;
+			background: var(--surface);
+			border-bottom: var(--border);
+		}
+
+		.brand {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			font-weight: 900;
+			font-size: 1.15rem;
+			letter-spacing: -0.02em;
+		}
+
+		.brand-badge {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 32px;
+			height: 32px;
+			border: var(--border);
+			background: var(--pink);
+			box-shadow: var(--shadow-sm);
+			border-radius: 6px;
+		}
+
+		.nav-actions {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+
+		.btn {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 6px;
+			padding: 10px 16px;
+			font-family: inherit;
+			font-size: 0.875rem;
+			font-weight: 700;
+			border: var(--border);
+			border-radius: 6px;
+			box-shadow: var(--shadow);
+			cursor: pointer;
+			transition: transform 140ms var(--ease-out), box-shadow 140ms var(--ease-out), background-color 140ms ease;
+		}
+
+		.btn:active {
+			transform: translate(2px, 2px);
+			box-shadow: var(--shadow-sm);
+		}
+
+		.btn-black {
+			background: var(--ink);
+			color: #ffffff;
+		}
+
+		.btn-pink {
+			background: var(--pink);
+			color: var(--ink);
+		}
+
+		.btn-white {
+			background: var(--surface);
+			color: var(--ink);
+		}
+
+		.btn-sm {
+			padding: 7px 12px;
+			font-size: 0.8rem;
+			box-shadow: var(--shadow-sm);
+		}
+
+		/* Hero */
+		.hero {
+			display: grid;
+			grid-template-columns: 1fr;
+			gap: 24px;
+			padding: 28px 18px 32px;
+			border-bottom: var(--border);
+			background: var(--bg);
+		}
+
+		@media (min-width: 760px) {
+			.hero {
+				grid-template-columns: 1.15fr 0.85fr;
+				align-items: center;
+				padding: 48px 36px;
+			}
+		}
+
+		.eyebrow {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			padding: 4px 10px;
+			margin-bottom: 14px;
+			font-size: 0.75rem;
+			font-weight: 700;
+			background: var(--yellow);
+			border: var(--border);
+			border-radius: 999px;
+			box-shadow: var(--shadow-sm);
+		}
+
+		.hero h1 {
+			font-size: clamp(2rem, 7vw, 3.3rem);
+			font-weight: 900;
+			line-height: 1.15;
+			letter-spacing: -0.02em;
+			margin-bottom: 14px;
+		}
+
+		.hero-story {
+			font-size: 0.98rem;
+			color: #1f1f1f;
+			margin-bottom: 20px;
+			max-width: 52ch;
+		}
+
+		.hero-ctas {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 10px;
+		}
+
+		.hero-art {
+			position: relative;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			padding: 20px;
+			background: var(--blue);
+			border: var(--border);
+			border-radius: 12px;
+			box-shadow: var(--shadow);
+			overflow: hidden;
+		}
+
+		/* Story Quote Strip */
+		.manifesto {
+			padding: 22px 18px;
+			background: var(--surface);
+			border-bottom: var(--border);
+			text-align: center;
+		}
+
+		.manifesto p {
+			max-width: 60ch;
+			margin: 0 auto;
+			font-size: 1rem;
+			font-weight: 500;
+		}
+
+		/* Bento Grid */
+		.bento {
+			display: grid;
+			grid-template-columns: 1fr;
+			border-bottom: var(--border);
+		}
+
+		@media (min-width: 720px) {
+			.bento {
+				grid-template-columns: repeat(2, 1fr);
+			}
+		}
+
+		.card {
+			padding: 22px 18px;
+			background: var(--surface);
+			border-bottom: var(--border);
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			gap: 14px;
+		}
+
+		@media (min-width: 720px) {
+			.card:nth-child(odd) {
+				border-inline-end: var(--border);
+			}
+			.card:nth-last-child(-n+2) {
+				border-bottom: none;
+			}
+		}
+
+		.card:last-child {
+			border-bottom: none;
+		}
+
+		.card-yellow {
+			background: var(--yellow);
+		}
+
+		.card-mint {
+			background: #dff5f2;
+		}
+
+		.card-tag {
+			display: inline-block;
+			align-self: flex-start;
+			padding: 2px 8px;
+			font-size: 0.72rem;
+			font-weight: 700;
+			border: var(--border);
+			border-radius: 4px;
+			background: var(--surface);
+		}
+
+		.card h2 {
+			font-size: 1.25rem;
+			font-weight: 900;
+			line-height: 1.3;
+		}
+
+		.card p {
+			font-size: 0.9rem;
+			color: #222;
+		}
+
+		.big-stat {
+			font-size: 2.3rem;
+			font-weight: 900;
+			line-height: 1.1;
+			margin: 6px 0;
+		}
+
+		.mini-bars {
+			display: flex;
+			align-items: flex-end;
+			gap: 6px;
+			height: 44px;
+			margin-top: 8px;
+		}
+
+		.mini-bars span {
+			flex: 1;
+			background: var(--ink);
+			border-radius: 2px 2px 0 0;
+		}
+
+		/* 4-Panel Story Strip (Gumroad comic circles) */
+		.story-section {
+			padding: 28px 18px;
+			background: var(--surface);
+			border-bottom: var(--border);
+		}
+
+		.story-title {
+			font-size: 1.2rem;
+			font-weight: 900;
+			margin-bottom: 18px;
+			text-align: center;
+		}
+
+		.story-grid {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 14px;
+		}
+
+		@media (min-width: 720px) {
+			.story-grid {
+				grid-template-columns: repeat(4, 1fr);
+			}
+		}
+
+		.story-panel {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			text-align: center;
+			gap: 10px;
+			padding: 14px 10px;
+			border: var(--border);
+			border-radius: 10px;
+			background: var(--bg);
+			box-shadow: var(--shadow-sm);
+		}
+
+		.story-bubble {
+			padding: 4px 8px;
+			font-size: 0.72rem;
+			font-weight: 700;
+			background: var(--surface);
+			border: var(--border);
+			border-radius: 6px;
+		}
+
+		.story-circle {
+			width: 84px;
+			height: 84px;
+			border-radius: 999px;
+			border: var(--border);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 2rem;
+		}
+
+		.story-caption {
+			font-size: 0.8rem;
+			font-weight: 500;
+		}
+
+		/* Bottom Pink CTA Band */
+		.cta-band {
+			padding: 28px 18px;
+			background: var(--pink);
+			border-bottom: var(--border);
+			display: flex;
+			flex-direction: column;
+			gap: 16px;
+		}
+
+		@media (min-width: 720px) {
+			.cta-band {
+				flex-direction: row;
+				align-items: center;
+				justify-content: space-between;
+				padding: 32px 36px;
+			}
+		}
+
+		.cta-band h2 {
+			font-size: 1.35rem;
+			font-weight: 900;
+		}
+
+		.cmd-box {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 10px;
+			padding: 10px 12px;
+			background: var(--surface);
+			border: var(--border);
+			border-radius: 6px;
+			box-shadow: var(--shadow-sm);
+			font-family: "Space Grotesk", monospace;
+			font-size: 0.78rem;
+			direction: ltr;
+			overflow-x: auto;
+		}
+
+		/* Footer */
+		.footer {
+			padding: 18px;
+			background: var(--bg);
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: space-between;
+			gap: 10px;
+			font-size: 0.78rem;
+		}
+	</style>
+</head>
+<body>
+	<div class="shell">
+		<!-- Topbar -->
+		<header class="topbar">
+			<a href="#" class="brand">
+				<span class="brand-badge" aria-hidden="true">⚛</span>
+				<span class="latin">NEUTRON</span>
+				<span style="font-size:0.85rem;font-weight:700;">نوترون</span>
+			</a>
+			<div class="nav-actions">
+				<a href="https://github.com/rootrager/darsyar" target="_blank" rel="noreferrer" class="btn btn-white btn-sm latin">
+					★ GitHub
+				</a>
+				<a href="#start" class="btn btn-black btn-sm">
+					شروع کن ↙
+				</a>
+			</div>
+		</header>
+
+		<!-- Hero -->
+		<section class="hero">
+			<div>
+				<div class="eyebrow">⚡ Brain Blast! مخصوص شب امتحانات</div>
+				<h1>از صفر تا ۲۰.<br />فقط با جزوه‌هات.</h1>
+				<p class="hero-story">
+					همهٔ ابزارهای کاربردی از دل مشکلات واقعی ما آدم‌ها بیرون میان.
+					<strong>نوترون</strong> هم از دل مشکل همین ترم خودم ساخته شد:
+					۶ تا جزوهٔ ۳۰۰ صفحه‌ای، سر کلاس نرفتن، و یک ماه فرصت تا امتحان.
+					به‌جای غر زدن، مشکل رو با تفکر سیستمی کدنویسی کردیم.
+				</p>
+				<div class="hero-ctas">
+					<a href="https://github.com/rootrager/darsyar" target="_blank" rel="noreferrer" class="btn btn-black">
+						دریافت رایگان از گیتهاب ↙
+					</a>
+					<a href="#story" class="btn btn-white">
+						داستانش چیه؟
+					</a>
+				</div>
+			</div>
+
+			<div class="hero-art" aria-hidden="true">
+				<!-- Gumroad-inspired Atom / Coin Neo-Brutalist SVG -->
+				<svg viewBox="0 0 240 220" width="220" height="200" fill="none">
+					<ellipse cx="120" cy="192" rx="68" ry="12" fill="#000" />
+					<circle cx="120" cy="105" r="68" fill="#FF90E8" stroke="#000" stroke-width="4" />
+					<ellipse cx="120" cy="105" rx="88" ry="28" transform="rotate(-24 120 105)" stroke="#000" stroke-width="3.5" />
+					<ellipse cx="120" cy="105" rx="88" ry="28" transform="rotate(24 120 105)" stroke="#000" stroke-width="3.5" />
+					<circle cx="120" cy="105" r="22" fill="#FFC900" stroke="#000" stroke-width="3.5" />
+					<text x="120" y="113" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="900" font-size="22" fill="#000">N</text>
+					<circle cx="46" cy="48" r="14" fill="#FFC900" stroke="#000" stroke-width="3" />
+					<circle cx="198" cy="54" r="11" fill="#23A094" stroke="#000" stroke-width="3" />
+					<circle cx="192" cy="158" r="15" fill="#FFFFFF" stroke="#000" stroke-width="3" />
+				</svg>
+			</div>
+		</section>
+
+		<!-- Manifesto -->
+		<section class="manifesto">
+			<p>
+				«اگر بتونیم تفکر سیستمی داشته باشیم، می‌تونیم هر کدوم از مشکل‌هامون رو کدنویسی کنیم.»
+			</p>
+		</section>
+
+		<!-- Bento Grid -->
+		<section class="bento">
+			<article class="card card-mint">
+				<span class="card-tag">📚 COURSES & HANDOUT HUB</span>
+				<h2>۶ تا جزوهٔ یه درس؟<br />همش یکجا تحلیل می‌شه</h2>
+				<p>
+					ترم و درس‌هات رو بساز، جزوه‌ها و نمونه‌سوال‌ها رو آپلود کن.
+					نوترون خودکار سرفصل‌ها رو درمیاره و حتی جزوه‌های اسکن‌شده رو با Vision OCR می‌خونه.
+				</p>
+			</article>
+
+			<article class="card card-yellow">
+				<span class="card-tag">🚀 SELF-STUDY FROM ZERO</span>
+				<div class="big-stat">۳۳۱ صفحه جزوه<br />۰ بهانه</div>
+				<p>
+					سر کلاس نرفتی و هیچی بلد نیستی؟ دیگه مجبور نیستی پشت سر هم
+					<span class="latin">I don't know</span> بزنی! با حالت <strong>شروع از صفر</strong> مستقیم از پایه برات نقشه می‌کشه و تدریس می‌کنه.
+				</p>
+			</article>
+
+			<article class="card">
+				<span class="card-tag">🎭 VIBE CHECK & SKILLS</span>
+				<h2>با لحن و خلق‌وخوی خودت</h2>
+				<p>
+					۶ سوال بامزه جواب بده تا بفهمه رفیقِ کافه‌نشین دوست داری یا استادِ خفن!
+					به‌علاوهٔ اسکیل لحن فارسی طبیعی (الهام‌گرفته از <span class="latin">lahne-man</span>) و اسکیل‌های ریاضی و علوم کامپیوتر.
+				</p>
+			</article>
+
+			<article class="card">
+				<span class="card-tag">🎯 EXAM MODE & MISTAKE LOG</span>
+				<h2>شبیه‌سازی امتحان + ورق مرور</h2>
+				<p>
+					شمارش معکوس شمسی تا روز امتحان، تحلیل نمونه‌سوال‌های ترم‌های قبل،
+					ثبت اشتباهاتت در دفترچهٔ نقاط ضعف، و تولید خلاصهٔ شب امتحان.
+				</p>
+				<div class="mini-bars" aria-hidden="true">
+					<span style="height:28%"></span>
+					<span style="height:45%"></span>
+					<span style="height:62%"></span>
+					<span style="height:78%"></span>
+					<span style="height:100%"></span>
+				</div>
+			</article>
+		</section>
+
+		<!-- 4-Panel Story Strip -->
+		<section id="story" class="story-section">
+			<h2 class="story-title">داستانِ ساختِ نوترون در ۴ پرده</h2>
+			<div class="story-grid">
+				<div class="story-panel">
+					<span class="story-bubble">پرده ۱</span>
+					<div class="story-circle" style="background: var(--mint);">😵‍💫</div>
+					<p class="story-caption">یک ماه تا امتحانات مونده و ۶ تا جزوه رو سرت ریخته.</p>
+				</div>
+				<div class="story-panel">
+					<span class="story-bubble">پرده ۲</span>
+					<div class="story-circle" style="background: var(--yellow);">💡</div>
+					<p class="story-caption">به‌جای استرس، مشکل رو با تفکر سیستمی کدنویسی می‌کنی.</p>
+				</div>
+				<div class="story-panel">
+					<span class="story-bubble">پرده ۳</span>
+					<div class="story-circle" style="background: var(--blue);">⚛️</div>
+					<p class="story-caption">نوترون جزوه رو می‌خونه و از صفر با سبک خودت یادت می‌ده.</p>
+				</div>
+				<div class="story-panel">
+					<span class="story-bubble">پرده ۴</span>
+					<div class="story-circle" style="background: var(--pink);">🏆</div>
+					<p class="story-caption">با دفترچهٔ اشتباهات و ورق مرور، آمادهٔ نمرهٔ ۲۰ می‌شی!</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- Bottom CTA -->
+		<section id="start" class="cta-band">
+			<div>
+				<h2>آماده‌ای امتحان این ترم رو بترکونی؟</h2>
+				<p style="font-size:0.88rem; margin-top:4px;">رایگان، متن‌باز (AGPL-3.0) و کاملاً روی سیستم خودت.</p>
+			</div>
+			<div style="display:flex; flex-direction:column; gap:8px;">
+				<div class="cmd-box">
+					<span>git clone https://github.com/rootrager/darsyar.git</span>
+				</div>
+				<a href="https://github.com/rootrager/darsyar" target="_blank" rel="noreferrer" class="btn btn-black">
+					ورود به مخزن گیتهاب نوترون ↙
+				</a>
+			</div>
+		</section>
+
+		<!-- Footer -->
+		<footer class="footer">
+			<span>ساخته‌شده با تفکر سیستمی · بر پایهٔ <a href="https://github.com/amosblomqvist/learnharness" target="_blank" rel="noreferrer" style="text-decoration:underline;">LearnHarness</a></span>
+			<span class="latin">AGPL-3.0 · Neutron (درسیار)</span>
+		</footer>
+	</div>
+</body>
+</html>
