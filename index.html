@@ -318,6 +318,56 @@
 			border-radius: 2px 2px 0 0;
 		}
 
+		/* Comparison / Stack Section */
+		.stack-section {
+			padding: 28px 18px;
+			background: var(--bg);
+			border-bottom: var(--border);
+		}
+
+		.stack-grid {
+			display: grid;
+			grid-template-columns: 1fr;
+			gap: 14px;
+		}
+
+		@media (min-width: 720px) {
+			.stack-grid {
+				grid-template-columns: 1fr 1fr;
+			}
+		}
+
+		.stack-box {
+			padding: 18px;
+			background: var(--surface);
+			border: var(--border);
+			border-radius: 10px;
+			box-shadow: var(--shadow);
+		}
+
+		.stack-box h3 {
+			font-size: 1.05rem;
+			font-weight: 900;
+			margin-bottom: 10px;
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+
+		.stack-list {
+			list-style: none;
+			display: flex;
+			flex-direction: column;
+			gap: 8px;
+			font-size: 0.86rem;
+		}
+
+		.stack-list li {
+			display: flex;
+			align-items: flex-start;
+			gap: 6px;
+		}
+
 		/* 4-Panel Story Strip (Gumroad comic circles) */
 		.story-section {
 			padding: 28px 18px;
@@ -542,6 +592,32 @@
 					<span style="height:100%"></span>
 				</div>
 			</article>
+		</section>
+
+		<!-- Core vs Upgrades Section -->
+		<section class="stack-section">
+			<h2 class="story-title">زیرِ کاپوت نوترون چه خبره؟</h2>
+			<div class="stack-grid">
+				<div class="stack-box">
+					<h3><span>🧠</span> هستهٔ LearnHarness (پایهٔ قدرتمند)</h3>
+					<ul class="stack-list">
+						<li><span>✓</span><span><strong>تدریس تطبیقی و گام‌به‌گام:</strong> بر اساس پاسخ‌ها و میزان اطمینان تو مسیر درس رو عوض می‌کنه، نه صرفاً توضیح خشک.</span></li>
+						<li><span>✓</span><span><strong>گراف دانش ماندگار:</strong> مفاهیم و استدلال‌ها به هم وصل می‌شن و بین جلسات حفظ می‌مونن.</span></li>
+						<li><span>✓</span><span><strong>فکر کردن با صدای بلند:</strong> فیلدهای Thinking و چت کناری برای پرسیدن سوال‌های وسط درس بدون بهم ریختن مسیر اصلی.</span></li>
+						<li><span>✓</span><span><strong>ابزارهای داخلی:</strong> تمرین کدنویسی، تخته رسم، فلش‌کارت (FSRS-6) و تحقیق خودکار روی وب و PDF.</span></li>
+					</ul>
+				</div>
+
+				<div class="stack-box" style="background: #fdf6ff;">
+					<h3><span>⚡</span> چیزهایی که ما بهش اضافه کردیم</h3>
+					<ul class="stack-list">
+						<li><span>✦</span><span><strong>فارسی و RTL هوشمند:</strong> فونت <span class="latin">Vazirmatn</span>، تایپ و نمایش دوطرفه و ایزوله‌سازی کد و فرمول‌های ریاضی.</span></li>
+						<li><span>✦</span><span><strong>مدیریت ترم و جزوه (Courses Hub):</strong> دسته‌بندی جزوه‌ها و نمونه‌سوال‌ها + Vision OCR برای جزوه‌های اسکن‌شده.</span></li>
+						<li><span>✦</span><span><strong>شروع از صفر (Self-Study):</strong> رد کردن سنجش خسته‌کننده وقتی سر کلاس نرفتی و تدریس مستقیم از پایه.</span></li>
+						<li><span>✦</span><span><strong>اسکیل‌ها و Vibe Check:</strong> لحن فارسی طبیعی (<span class="latin">lahne-man</span>)، اسکیل ریاضی/کامپیوتر، ۶ سوال شخصیت، شمارش معکوس شمسی، دفترچهٔ اشتباهات و ورق مرور شب امتحان.</span></li>
+					</ul>
+				</div>
+			</div>
 		</section>
 
 		<!-- 4-Panel Story Strip -->
